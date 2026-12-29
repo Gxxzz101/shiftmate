@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftMate · 学生兼职匹配</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#152d34;font:16px/1.65 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:5vw 4vw}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small{font-size:13px;color:#486460;letter-spacing:.05em}h1{font-size:clamp(27px,5vw,46px);margin:.5em 0}h2{font-size:22px;margin:0}nav{justify-content:start;margin-bottom:20px}button,input,select{font:inherit;padding:9px 13px;border:1px solid #c6d3ce;border-radius:9px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:hover{border-color:#008976}button[aria-pressed=true],.primary{background:#633f91;color:white}button:disabled{opacity:.55;cursor:default}section{background:white;border-radius:20px;padding:clamp(18px,4vw,40px);box-shadow:0 8px 32px #183a3410}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}.stats div{background:#e7f4ef;padding:12px;border-radius:12px}b{display:block;font-size:clamp(18px,3vw,29px)}.line{padding:16px 0;border-top:1px solid #dce5df}input[type=number]{width:90px}progress{width:100%;accent-color:#147968}output{display:block;color:#633f91;margin-top:16px}footer{margin-top:22px;color:#486460;font-size:14px}
+</style>
+<main><header>郭兆轩　/　PRODUCT & ANALYTICS <span>课程作品集　·　模拟数据</span></header>
+<h1>ShiftMate · 学生兼职匹配</h1>
+<section><h2>筛选可兼顾课表的兼职</h2><p>周二 10:00–12:00 有课 · 时薪单位 RM</p>
+<div class="row"><label>最低时薪 <input id="rate" type="number" min="0" value="12"></label><label><input id="fits" type="checkbox" checked> 避开上课时间</label><button id="reset">重置条件</button></div>
+<output id="count"></output><div id="list"></div></section>
+<footer>Android 团队项目 · 组长 / 产品设计 · 模拟数据，刷新即可重置。</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const jobs=[['图书馆助理',8,10,12],['活动接待',11,14,20],['咖啡店员',12,16,16],['书店理货',16,19,10]]
+const applied=new Set()
+function search(){
+ const box=el('list')
+ box.innerHTML=''
+ let n=0
+ jobs.forEach(([name,start,end,pay],i)=>{
+  const conflict=start<12&&end>10
+  if(pay<Number(el('rate').value)||(el('fits').checked&&conflict))return
+  n++
+  const row=document.createElement('div'),btn=document.createElement('button')
+  row.className='row line'
+  row.textContent=name+' · '+start+':00–'+end+':00 · RM '+pay+'/h'
+  btn.disabled=applied.has(i)||conflict
+  btn.textContent=conflict?'课表冲突':applied.has(i)?'已申请':'模拟申请'
+  btn.onclick=()=>{applied.add(i);search()}
+  row.append(btn);box.append(row)
+ })
+ el('count').textContent=n?'匹配 '+n+' 个班次':'没有匹配班次，试试降低时薪要求。'
+}
+el('reset').onclick=()=>{el('rate').value=12;el('fits').checked=true;search()}
+el('rate').oninput=el('fits').onchange=search
+search()
+</script></html>
