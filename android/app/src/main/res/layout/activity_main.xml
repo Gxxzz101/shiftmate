@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/shift_background"
+    android:id="@+id/main">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <TextView style="@style/ShiftTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+            tools:targetApi="28"
+                android:text="@string/app_name" />
+
+            <Button style="@style/ShiftSecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shift_search_jobs_by_title_or_employer"
+                android:gravity="start|center_vertical"
+                android:drawableStart="@drawable/shift_ic_search"
+                android:drawablePadding="10dp"
+                android:layout_marginTop="12dp"
+                android:id="@+id/btnSearch" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button style="@style/ShiftSecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/shift_near_me"
+                    android:layout_weight="1"
+                    android:id="@+id/btnNear" />
+
+                <Button style="@style/ShiftSecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/shift_rm_hr"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:id="@+id/btnPay" />
+
+                <Button style="@style/ShiftSecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/shift_fits_timetable"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:id="@+id/btnFit" />
+            </LinearLayout>
+
+            <TextView style="@style/ShiftHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/shift_recommended_shifts"
+                android:id="@+id/tvRecommended" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/recommendedJobs">
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/shift_navigation" />
+</LinearLayout>

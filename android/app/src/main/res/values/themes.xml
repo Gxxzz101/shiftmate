@@ -1,0 +1,15 @@
+<resources>
+    <style name="Base.Theme.ShiftMate" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/shift_teal</item>
+        <item name="colorSecondaryContainer">@color/shift_mint</item>
+        <item name="colorOnSecondaryContainer">@color/shift_teal</item>
+        <item name="colorSurface">@color/shift_surface</item>
+        <item name="colorOnSurface">@color/shift_ink</item>
+        <item name="android:windowBackground">@color/shift_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.ShiftMate" parent="Base.Theme.ShiftMate" />
+    <style name="Theme.ShiftMate.Starting" parent="Base.Theme.ShiftMate">
+        <item name="android:windowBackground">@drawable/shift_launch_background</item>
+    </style>
+</resources>

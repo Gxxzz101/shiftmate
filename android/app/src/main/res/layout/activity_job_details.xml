@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/shift_background"
+    android:id="@+id/main">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageButton
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/shift_ic_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/shift_back"
+            android:id="@+id/btnBack" />
+
+        <TextView style="@style/ShiftHeading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            tools:targetApi="28"
+            android:text="@string/shift_job_details" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/shift_card"
+                android:padding="16dp">
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:src="@drawable/shift_ic_job"
+                    android:importantForAccessibility="no"
+                    android:background="@drawable/shift_mint"
+                    android:padding="14dp" />
+
+                <TextView style="@style/ShiftTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:id="@+id/tvJobTitle" />
+
+                <TextView style="@style/ShiftBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/tvEmployer" />
+
+                <TextView style="@style/ShiftHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:id="@+id/tvHourlyRate" />
+
+                <TextView style="@style/ShiftBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/tvLocation" />
+
+                <TextView style="@style/ShiftBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/tvEmploymentType" />
+
+                <TextView style="@style/ShiftBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/tvWorkingDays" />
+
+                <TextView style="@style/ShiftBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/tvShiftTime" />
+            </LinearLayout>
+
+            <TextView style="@style/ShiftBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shift_amber"
+                android:padding="12dp"
+                android:layout_marginTop="12dp"
+                android:id="@+id/tvDetailMatch" />
+
+            <TextView style="@style/ShiftHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+            tools:targetApi="28"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/shift_about_this_job" />
+
+            <TextView style="@style/ShiftBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:id="@+id/tvDescription" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="6dp"
+        android:background="@color/shift_surface">
+        <Button style="@style/ShiftButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/shift_apply_now"
+            android:layout_weight="2"
+            android:id="@+id/btnApplyNow" />
+
+        <Button style="@style/ShiftSecondaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/shift_save_job"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:id="@+id/btnSaveJob" />
+    </LinearLayout>
+</LinearLayout>

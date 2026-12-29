@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.ShiftMate.Starting" parent="Base.Theme.ShiftMate">
+        <item name="android:windowSplashScreenBackground">@color/shift_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/shift_brand</item>
+    </style>
+</resources>
